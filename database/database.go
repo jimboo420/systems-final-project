@@ -13,6 +13,66 @@ import (
 
 var DB *sql.DB
 
+// createDatabaseIfNotExists creates the database if it doesn't exist
+func createDatabaseIfNotExists(host, port, user, password, dbname, sslmode string) error {
+	// Connect to default 'postgres' database first
+	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=postgres sslmode=%s",
+		host, port, user, password, sslmode)
+
+	tempDB, err := sql.Open("postgres", connStr)
+	if err != nil {
+		return fmt.Errorf("failed to connect to postgres database: %w", err)
+	}
+	defer tempDB.Close()
+
+	if err = tempDB.Ping(); err != nil {
+		return fmt.Errorf("failed to ping postgres database: %w", err)
+	}
+
+	// Check if database exists
+	var exists bool
+	err = tempDB.QueryRow("SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname = $1)", dbname).Scan(&exists)
+	if err != nil {
+		return fmt.Errorf("failed to check if database exists: %w", err)
+	}
+
+	if !exists {
+		// Create the database
+		_, err = tempDB.Exec(fmt.Sprintf("CREATE DATABASE %s", dbname))
+		if err != nil {
+			return fmt.Errorf("failed to create database: %w", err)
+		}
+		log.Printf("Created database: %s", dbname)
+	}
+
+	return nil
+}
+
+// createHolidaysTable creates the holidays table if it doesn't exist
+func createHolidaysTable() error {
+	createTableSQL := `
+	CREATE TABLE IF NOT EXISTS holidays (
+		id SERIAL PRIMARY KEY,
+		day VARCHAR(20) NOT NULL,
+		date VARCHAR(30) NOT NULL,
+		month INTEGER NOT NULL CHECK (month BETWEEN 1 AND 12),
+		day_of_month INTEGER NOT NULL CHECK (day_of_month BETWEEN 1 AND 31),
+		year INTEGER NOT NULL,
+		occasion VARCHAR(100) NOT NULL,
+		created_at TIMESTAMP DEFAULT NOW(),
+		updated_at TIMESTAMP DEFAULT NOW(),
+		UNIQUE(year, month, day_of_month)
+	);`
+
+	_, err := DB.Exec(createTableSQL)
+	if err != nil {
+		return fmt.Errorf("failed to create holidays table: %w", err)
+	}
+
+	log.Println("Holidays table is ready")
+	return nil
+}
+
 // InitDB initializes the PostgreSQL database connection
 func InitDB() error {
 	// Load environment variables from .env file
@@ -27,6 +87,11 @@ func InitDB() error {
 	dbname := getRequiredEnv("DB_NAME")
 	sslmode := getRequiredEnv("DB_SSLMODE")
 
+	// Create database if it doesn't exist
+	if err := createDatabaseIfNotExists(host, port, user, password, dbname, sslmode); err != nil {
+		return err
+	}
+
 	connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
 		host, port, user, password, dbname, sslmode)
 
@@ -40,7 +105,12 @@ func InitDB() error {
 		return fmt.Errorf("failed to ping database: %w", err)
 	}
 
-	log.Println("✅ Connected to PostgreSQL database")
+	// Create holidays table if it doesn't exist
+	if err := createHolidaysTable(); err != nil {
+		return err
+	}
+
+	log.Println("Connected to PostgreSQL database")
 	return nil
 }
 
@@ -204,6 +274,6 @@ func SeedHolidays() error {
 		return fmt.Errorf("failed to commit transaction: %w", err)
 	}
 
-	log.Println("✅ Holiday data seeded successfully")
+	log.Println("Holiday data seeded successfully")
 	return nil
 }

@@ -20,11 +20,18 @@ func WriteJSON(w http.ResponseWriter, status int, data interface{}) {
 	json.NewEncoder(w).Encode(data)
 }
 
+// ValidYear checks if a year is within a reasonable range (1900-2100)
+func ValidYear(year int) bool {
+	return year >= 1900 && year <= 2100
+}
+
 // YearParam extracts the year parameter from the request query string
 func YearParam(r *http.Request, fallback int) int {
 	if s := r.URL.Query().Get("year"); s != "" {
 		if y, err := strconv.Atoi(s); err == nil {
-			return y
+			if ValidYear(y) {
+				return y
+			}
 		}
 	}
 	return fallback

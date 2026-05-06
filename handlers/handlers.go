@@ -62,7 +62,18 @@ func HandleNextMonth(w http.ResponseWriter, r *http.Request) {
 
 // HandleOccasions handles GET /api/holidays/occasions
 func HandleOccasions(w http.ResponseWriter, r *http.Request) {
-	year := utils.YearParam(r, 2026)
+	yearStr := r.URL.Query().Get("year")
+	var year int
+	if yearStr != "" {
+		var err error
+		year, err = strconv.Atoi(yearStr)
+		if err != nil || !utils.ValidYear(year) {
+			errors.SendError(w, errors.InvalidYearRangeError(year))
+			return
+		}
+	} else {
+		year = 2026
+	}
 	holidays, err := database.GetHolidaysByYear(year)
 	if err != nil {
 		errors.SendError(w, errors.InternalServerError("Failed to fetch holidays"))
@@ -85,7 +96,18 @@ func HandleOccasions(w http.ResponseWriter, r *http.Request) {
 
 // HandleDates handles GET /api/holidays/dates
 func HandleDates(w http.ResponseWriter, r *http.Request) {
-	year := utils.YearParam(r, 2026)
+	yearStr := r.URL.Query().Get("year")
+	var year int
+	if yearStr != "" {
+		var err error
+		year, err = strconv.Atoi(yearStr)
+		if err != nil || !utils.ValidYear(year) {
+			errors.SendError(w, errors.InvalidYearRangeError(year))
+			return
+		}
+	} else {
+		year = 2026
+	}
 	holidays, err := database.GetHolidaysByYear(year)
 	if err != nil {
 		errors.SendError(w, errors.InternalServerError("Failed to fetch holidays"))
@@ -108,7 +130,18 @@ func HandleDates(w http.ResponseWriter, r *http.Request) {
 
 // HandleDays handles GET /api/holidays/days
 func HandleDays(w http.ResponseWriter, r *http.Request) {
-	year := utils.YearParam(r, 2026)
+	yearStr := r.URL.Query().Get("year")
+	var year int
+	if yearStr != "" {
+		var err error
+		year, err = strconv.Atoi(yearStr)
+		if err != nil || !utils.ValidYear(year) {
+			errors.SendError(w, errors.InvalidYearRangeError(year))
+			return
+		}
+	} else {
+		year = 2026
+	}
 	holidays, err := database.GetHolidaysByYear(year)
 	if err != nil {
 		errors.SendError(w, errors.InternalServerError("Failed to fetch holidays"))
@@ -146,7 +179,7 @@ func HandleTodayCheck(w http.ResponseWriter, r *http.Request) {
 			Date:      holiday.FullDate(),
 			Day:       holiday.Day,
 			Occasion:  holiday.Occasion,
-			Message:   fmt.Sprintf("🎉 Congratulations! Today is %s. You deserve a break — enjoy every moment of it!", holiday.Occasion),
+			Message:   fmt.Sprintf("Congratulations! Today is %s. You deserve a break — enjoy every moment of it!", holiday.Occasion),
 		}
 		utils.WriteJSON(w, http.StatusOK, response)
 		return
@@ -156,7 +189,7 @@ func HandleTodayCheck(w http.ResponseWriter, r *http.Request) {
 		IsHoliday: false,
 		Date:      now.Format("Monday, January 2, 2006"),
 		Occasion:  "",
-		Message:   "😅 Not a holiday today — but I know you need a break. Hold on just a little bit longer, you've got this!",
+		Message:   "Not a holiday today — but I know you need a break. Hold on just a little bit longer, you've got this!",
 	}
 	utils.WriteJSON(w, http.StatusOK, response)
 }
@@ -209,6 +242,11 @@ func HandleByYear(w http.ResponseWriter, r *http.Request) {
 	year, err := strconv.Atoi(yearStr)
 	if err != nil {
 		errors.SendError(w, errors.InvalidYearError(yearStr))
+		return
+	}
+
+	if !utils.ValidYear(year) {
+		errors.SendError(w, errors.InvalidYearRangeError(year))
 		return
 	}
 

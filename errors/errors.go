@@ -59,3 +59,8 @@ func InvalidYearError(yearStr string) APIError {
 func NoDataForYearError(year int) APIError {
 	return NotFound(fmt.Sprintf("No holiday data found for %d. Currently only 2026 is available.", year))
 }
+
+// InvalidYearRangeError creates an error for year out of valid range
+func InvalidYearRangeError(year int) APIError {
+	return BadRequest(fmt.Sprintf("Year %d is out of valid range (1900-2100). Please provide a year between 1900 and 2100.", year))
+}

@@ -12,11 +12,11 @@ async function callAPI(path, resultId, btn) {
     el.classList.add('visible');
     if (!r.ok) el.classList.add('error');
   } catch (e) {
-    el.textContent = '⚠ Could not reach API. Make sure the Go server is running on :3000';
+    el.textContent = 'Could not reach API. Make sure the Go server is running on :3000';
     el.classList.add('visible', 'error');
   }
   btn.classList.remove('loading');
-  btn.textContent = 'Try it';
+  btn.textContent = 'Fetch';
 }
 
 async function callYearAPI(btn) {
@@ -40,12 +40,14 @@ async function loadHero() {
     if (todayRes.isHoliday) {
       icon.textContent  = '🎉';
       badge.textContent = 'Public Holiday';
-      badge.className   = 'today-badge badge-yes';
+      badge.style.background = '#198754';
+      badge.style.color = 'white';
       title.textContent = todayRes.occasion;
     } else {
       icon.textContent  = '💼';
       badge.textContent = 'Working Day';
-      badge.className   = 'today-badge badge-no';
+      badge.style.background = '';
+      badge.style.color = '';
       title.textContent = todayRes.date;
     }
     msg.textContent = todayRes.message;
@@ -73,8 +75,8 @@ async function loadTable() {
     if (!data.holidays) return;
     tbody.innerHTML = data.holidays.map((h, i) => `
       <tr>
-        <td style="color:var(--muted);font-size:0.8rem">${String(i+1).padStart(2,'0')}</td>
-        <td class="td-day">${h.day}</td>
+        <td style="color:var(--text-muted);font-size:0.8rem">${String(i+1).padStart(2,'0')}</td>
+        <td>${h.day}</td>
         <td>${h.date}, ${h.year}</td>
         <td>${h.occasion}</td>
       </tr>`).join('');

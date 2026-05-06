@@ -4,8 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Belize Holidays API</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,178 +12,128 @@
 
   <!-- HEADER -->
   <header>
-    <div class="flag-strip">
-      <span class="f1"></span><span class="f2"></span><span class="f3"></span>
-    </div>
-    <h1>Belize <em>Holidays</em> API</h1>
-    <p class="subtitle">Public &amp; Bank Holidays 2026 · Powered by Go</p>
+    <h1>Belize Holidays API</h1>
+    <p class="subtitle">Public & Bank Holidays 2026</p>
   </header>
 
-  <!-- TODAY CHECK -->
-  <div class="today-card" id="todayCard">
-    <div class="today-icon" id="todayIcon">⏳</div>
-    <div class="today-text">
-      <div class="today-badge badge-no" id="todayBadge">Loading…</div>
-      <h2 id="todayTitle">Checking today…</h2>
-      <p id="todayMsg"></p>
+  <!-- STATUS SECTION -->
+  <div class="status-grid">
+    <!-- TODAY CHECK -->
+    <div class="status-card" id="todayCard">
+      <div class="status-label">Today</div>
+      <div class="status-icon" id="todayIcon"></div>
+      <div class="status-content">
+        <span class="badge" id="todayBadge">Loading…</span>
+        <h2 id="todayTitle">Checking today…</h2>
+        <p id="todayMsg"></p>
+      </div>
     </div>
-  </div>
 
-  <!-- NEXT HOLIDAY -->
-  <div class="next-strip" id="nextStrip">
-    <div>
-      <div class="label">Next Holiday</div>
-      <div class="info" id="nextInfo">Loading…</div>
+    <!-- NEXT HOLIDAY -->
+    <div class="status-card" id="nextStrip">
+      <div class="status-label">Next Holiday</div>
+      <div class="status-content">
+        <h2 id="nextInfo">Loading…</h2>
+        <span class="badge badge-accent" id="nextDays"></span>
+      </div>
     </div>
-    <div class="days-badge" id="nextDays"></div>
   </div>
 
   <!-- ENDPOINT EXPLORER -->
-  <div class="grid">
+  <section>
+    <h2 class="section-title">API Endpoints</h2>
+    <div class="grid">
 
-    <!-- Card: This Month -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">📅</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/this-month</div>
-          <h3>Holidays This Month</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/this-month', 'res1', this)">Try it</button>
+      <!-- Card: This Month -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/this-month</code>
+        <h3>Holidays This Month</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/this-month', 'res1', this)">Fetch</button>
         <div class="result" id="res1"></div>
       </div>
-    </div>
 
-    <!-- Card: Next Month -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">🗓️</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/next-month</div>
-          <h3>Holidays Next Month</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/next-month', 'res2', this)">Try it</button>
+      <!-- Card: Next Month -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/next-month</code>
+        <h3>Holidays Next Month</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/next-month', 'res2', this)">Fetch</button>
         <div class="result" id="res2"></div>
       </div>
-    </div>
 
-    <!-- Card: Occasions -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">🎊</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/occasions</div>
-          <h3>All Occasions</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/occasions', 'res3', this)">Try it</button>
+      <!-- Card: Occasions -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/occasions</code>
+        <h3>All Occasions</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/occasions', 'res3', this)">Fetch</button>
         <div class="result" id="res3"></div>
       </div>
-    </div>
 
-    <!-- Card: Dates -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">📆</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/dates</div>
-          <h3>All Dates</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/dates', 'res4', this)">Try it</button>
+      <!-- Card: Dates -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/dates</code>
+        <h3>All Dates</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/dates', 'res4', this)">Fetch</button>
         <div class="result" id="res4"></div>
       </div>
-    </div>
 
-    <!-- Card: Days -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">🗓</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/days</div>
-          <h3>All Days of Week</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/days', 'res5', this)">Try it</button>
+      <!-- Card: Days -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/days</code>
+        <h3>All Days of Week</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/days', 'res5', this)">Fetch</button>
         <div class="result" id="res5"></div>
       </div>
-    </div>
 
-    <!-- Card: Today Check -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">🔍</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/today-check</div>
-          <h3>Is Today a Holiday?</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/today-check', 'res6', this)">Try it</button>
+      <!-- Card: Today Check -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/today-check</code>
+        <h3>Is Today a Holiday?</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/today-check', 'res6', this)">Fetch</button>
         <div class="result" id="res6"></div>
       </div>
-    </div>
 
-    <!-- Card: Next Holiday -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">⏭️</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/next</div>
-          <h3>Next Holiday</h3>
-        </div>
-      </div>
-      <div class="card-body">
-        <button class="btn" onclick="callAPI('/api/holidays/next', 'res7', this)">Try it</button>
+      <!-- Card: Next Holiday -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/next</code>
+        <h3>Next Holiday</h3>
+        <button class="btn" onclick="callAPI('/api/holidays/next', 'res7', this)">Fetch</button>
         <div class="result" id="res7"></div>
       </div>
-    </div>
 
-    <!-- Card: By Year -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon">🗂️</div>
-        <div class="card-meta">
-          <div class="endpoint">GET /api/holidays/year/{year}</div>
-          <h3>Holidays by Year</h3>
-        </div>
-      </div>
-      <div class="card-body">
+      <!-- Card: By Year -->
+      <div class="card">
+        <code class="endpoint">GET /api/holidays/year/{year}</code>
+        <h3>Holidays by Year</h3>
         <div class="input-row">
-          <input type="number" id="yearInput" value="2026" placeholder="e.g. 2026" min="2000" max="2100"/>
-          <button class="btn" style="margin:0" onclick="callYearAPI(this)">Try it</button>
+          <input type="number" id="yearInput" value="2026" placeholder="Year" min="2000" max="2100"/>
+          <button class="btn" onclick="callYearAPI(this)">Fetch</button>
         </div>
         <div class="result" id="res8"></div>
       </div>
-    </div>
 
-  </div><!-- /grid -->
+    </div><!-- /grid -->
+  </section>
 
   <!-- ALL HOLIDAYS TABLE -->
-  <div class="table-card">
-    <h2>📋 All 2026 Public &amp; Bank Holidays</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Day</th>
-          <th>Date</th>
-          <th>Occasion</th>
-        </tr>
-      </thead>
-      <tbody id="holidayTable"></tbody>
-    </table>
-  </div>
+  <section>
+    <h2 class="section-title">All 2026 Holidays</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Day</th>
+            <th>Date</th>
+            <th>Occasion</th>
+          </tr>
+        </thead>
+        <tbody id="holidayTable"></tbody>
+      </table>
+    </div>
+  </section>
 
   <footer>
-    Belize Holidays API &nbsp;·&nbsp; Chapter 289, Laws of Belize &nbsp;·&nbsp; Built with Go
+    <p>Belize Holidays API · Chapter 289, Laws of Belize · Built with Go</p>
   </footer>
 
 </div><!-- /container -->
